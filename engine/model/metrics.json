@@ -1,0 +1,112 @@
+{
+  "evaluatedAt": "2026-12-15T09:09:52.286Z",
+  "engineVersion": "1.0.0",
+  "dataset": {
+    "note": "Small author-written sample dataset bundled with the repo. Re-run with real datasets (UCI SMS Spam, PhishTank, etc.) for publishable numbers – see README.",
+    "train": 132,
+    "validation": 44,
+    "test": 44,
+    "positivesInTest": 24
+  },
+  "alertThreshold": 0.25,
+  "comparison": [
+    {
+      "model": "Rules / NLP signals only",
+      "threshold": 0.5,
+      "accuracy": 0.6364,
+      "precision": 1,
+      "recall": 0.3333,
+      "f1": 0.5,
+      "fpr": 0,
+      "prAuc": 0.8295,
+      "tp": 8,
+      "fp": 0,
+      "tn": 20,
+      "fn": 16,
+      "n": 44
+    },
+    {
+      "model": "Naive Bayes classifier only",
+      "threshold": 0.5,
+      "accuracy": 0.7045,
+      "precision": 1,
+      "recall": 0.4583,
+      "f1": 0.6286,
+      "fpr": 0,
+      "prAuc": 0.7929,
+      "tp": 11,
+      "fp": 0,
+      "tn": 20,
+      "fn": 13,
+      "n": 44
+    },
+    {
+      "model": "URL model only",
+      "threshold": 0.5,
+      "accuracy": 0.75,
+      "precision": 1,
+      "recall": 0.5417,
+      "f1": 0.7027,
+      "fpr": 0,
+      "prAuc": 0.8106,
+      "tp": 13,
+      "fp": 0,
+      "tn": 20,
+      "fn": 11,
+      "n": 44
+    },
+    {
+      "model": "Adaptive Risk Fusion (combined)",
+      "threshold": 0.25,
+      "accuracy": 0.9545,
+      "precision": 1,
+      "recall": 0.9167,
+      "f1": 0.9565,
+      "fpr": 0,
+      "prAuc": 0.994,
+      "tp": 22,
+      "fp": 0,
+      "tn": 20,
+      "fn": 2,
+      "n": 44
+    }
+  ],
+  "byChannel": {
+    "message": {
+      "accuracy": 0.9286,
+      "precision": 1,
+      "recall": 0.875,
+      "f1": 0.9333,
+      "fpr": 0,
+      "prAuc": 0.9875,
+      "tp": 14,
+      "fp": 0,
+      "tn": 12,
+      "fn": 2,
+      "n": 28
+    },
+    "url": {
+      "accuracy": 1,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "fpr": 0,
+      "prAuc": 1,
+      "tp": 8,
+      "fp": 0,
+      "tn": 8,
+      "fn": 0,
+      "n": 16
+    }
+  },
+  "latency": {
+    "meanMs": 0.377,
+    "p95Ms": 1.407,
+    "maxMs": 3.839
+  },
+  "memory": {
+    "heapUsedMB": 4.82,
+    "heapDeltaDuringEvalMB": 0.55,
+    "modelSizeKB": 16.7
+  }
+}

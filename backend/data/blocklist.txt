@@ -1,0 +1,7 @@
+# Local threat-intelligence blocklist (one domain or URL per line, '#' = comment).
+# Paste exports from PhishTank, OpenPhish or URLhaus here to extend protection.
+# A copy placed in DATA_DIR/blocklist.txt is also read (useful on servers with a persistent disk).
+# The entries below are examples so you can test the feature.
+sbi-kyc-update.xyz
+phonepe-cashback.xyz
+paypal.com-resolution-center.support

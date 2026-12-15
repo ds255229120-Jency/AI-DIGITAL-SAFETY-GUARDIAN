@@ -1,0 +1,5 @@
+**/node_modules
+mobile
+backend/.env
+backend/data/db.json*
+.git

@@ -1,0 +1,36 @@
+{
+  "weights": {
+    "linguistic": 0.6,
+    "classifier": 0.3,
+    "url": 0.85,
+    "email": 0.8,
+    "context": 0.5
+  },
+  "agreementBonus": 0.08,
+  "alertThreshold": 0.25,
+  "thresholds": {
+    "low": 0.125,
+    "medium": 0.25,
+    "high": 0.55,
+    "critical": 0.813
+  },
+  "optimisedOn": {
+    "split": "validation",
+    "items": 44,
+    "maxFpr": 0.05,
+    "metrics": {
+      "accuracy": 0.9545,
+      "precision": 1,
+      "recall": 0.9167,
+      "f1": 0.9565,
+      "fpr": 0,
+      "prAuc": 0.9883,
+      "tp": 22,
+      "fp": 0,
+      "tn": 20,
+      "fn": 2,
+      "n": 44
+    },
+    "at": "2026-12-15T09:09:52.237Z"
+  }
+}

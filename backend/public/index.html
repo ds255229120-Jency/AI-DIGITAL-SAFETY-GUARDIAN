@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Digital Safety Guardian – Dashboard</title>
+    <meta name="description" content="Threat history and analytics for AI Digital Safety Guardian" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <!--
+      Web Dashboard (Module 8). Plain HTML + CSS + JavaScript, no build step.
+      All API calls use RELATIVE paths (/api/...) because this page is served
+      by the same Express server, so it works on localhost and in production.
+    -->
+    <a class="skip" href="#main">Skip to content</a>
+
+    <!-- ===== Login / register screen ===== -->
+    <section id="auth-view" class="auth" hidden>
+      <div class="auth-card">
+        <div class="brand"><span class="logo" aria-hidden="true">🛡️</span> AI Digital Safety Guardian</div>
+        <p class="muted">Sign in to see the threats detected on your devices.</p>
+        <div class="tabs" role="tablist">
+          <button role="tab" id="tab-login" class="tab active" aria-selected="true">Sign in</button>
+          <button role="tab" id="tab-register" class="tab" aria-selected="false">Create account</button>
+        </div>
+        <form id="auth-form" novalidate>
+          <label id="name-field" hidden>Full name<input name="name" autocomplete="name" maxlength="80" /></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required /></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" required /></label>
+          <p class="error" id="auth-error" role="alert" hidden></p>
+          <button class="btn primary" type="submit" id="auth-submit">Sign in</button>
+        </form>
+        <p class="muted small">Want to try the detector first? <a href="#/analyze" id="try-link">Analyse a message without an account</a>.</p>
+      </div>
+    </section>
+
+    <!-- ===== Main app shell ===== -->
+    <div id="app-view" class="shell" hidden>
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+        <div class="brand"><span class="logo" aria-hidden="true">🛡️</span> <span>Safety Guardian</span></div>
+        <div class="spacer"></div>
+        <span class="muted small" id="user-name"></span>
+        <button class="btn ghost small" id="logout-btn">Sign out</button>
+      </header>
+      <nav class="sidebar" id="sidebar" aria-label="Main">
+        <a href="#/overview" data-route="overview">📊 Overview</a>
+        <a href="#/history" data-route="history">🗂️ Detection history</a>
+        <a href="#/analyze" data-route="analyze">🔍 Analyse content</a>
+        <a href="#/model" data-route="model">🧠 Model performance</a>
+        <a href="#/privacy" data-route="privacy">🔒 Devices &amp; privacy</a>
+      </nav>
+      <main id="main" tabindex="-1"></main>
+    </div>
+
+    <!-- Tooltip used by all charts -->
+    <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+    <!-- Toast messages -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

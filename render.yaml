@@ -1,0 +1,30 @@
+# Render Blueprint – deploys the Express API + web dashboard as one web service.
+# Render > New > Blueprint > pick this repository. See README "Deploy the backend".
+services:
+  - type: web
+    name: digital-safety-guardian
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    plan: free
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATA_DIR
+        value: ./data
+      - key: GOOGLE_SAFE_BROWSING_KEY
+        sync: false
+      - key: URLHAUS_AUTH_KEY
+        sync: false
+    # On a paid plan, uncomment to keep the database across restarts/deploys
+    # and set DATA_DIR to /var/data:
+    # disk:
+    #   name: guardian-data
+    #   mountPath: /var/data
+    #   sizeGB: 1

@@ -1,0 +1,53 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Talk to the backend (sync + dashboard account) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Android 13+: needed to SHOW our security alert notifications (asked at runtime) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Keeps the CPU awake for the few milliseconds the headless analysis needs -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <application
+      android:name=".MainApplication"
+      android:label="@string/app_name"
+      android:icon="@mipmap/ic_launcher"
+      android:roundIcon="@mipmap/ic_launcher_round"
+      android:allowBackup="false"
+      android:theme="@style/AppTheme"
+      android:usesCleartextTraffic="${usesCleartextTraffic}"
+      android:supportsRtl="true">
+      <activity
+        android:name=".MainActivity"
+        android:label="@string/app_name"
+        android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
+        android:launchMode="singleTask"
+        android:windowSoftInputMode="adjustResize"
+        android:exported="true">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent-filter>
+      </activity>
+
+      <!--
+        Module 2: Notification monitoring.
+        Only the Android system may bind to this service (BIND_NOTIFICATION_LISTENER_SERVICE).
+        It receives nothing until the USER enables it in
+        Settings > Apps > Special app access > Notification access.
+      -->
+      <service
+        android:name=".GuardianNotificationListener"
+        android:label="@string/app_name"
+        android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+        android:exported="true">
+        <intent-filter>
+            <action android:name="android.service.notification.NotificationListenerService" />
+        </intent-filter>
+      </service>
+
+      <!-- Runs the JavaScript detection engine in the background (Headless JS) -->
+      <service
+        android:name=".ThreatAnalysisTaskService"
+        android:exported="false" />
+    </application>
+</manifest>
